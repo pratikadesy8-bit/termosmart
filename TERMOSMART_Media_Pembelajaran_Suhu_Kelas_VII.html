@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TERMOSMART — Petualangan Suhu Kelas VII</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--cyan:#06b6d4;--orange:#fb923c;--pink:#f472b6;--green:#16a34a;--bg:#f4f8ff;--ink:#1e293b;--muted:#64748b;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Arial;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(115deg,#172554,#2563eb 58%,#06b6d4);color:white;padding:22px max(20px,calc((100% - 1180px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff25;display:grid;place-items:center;font-size:27px}
+.brand h1{font-size:23px;margin:0}.brand p{margin:3px 0 0;color:#dbeafe;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav button{border:1px solid #ffffff50;background:#ffffff18;color:white;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:650}
+nav button.active,nav button:hover{background:white;color:var(--navy)}
+main{max-width:1180px;margin:26px auto;padding:0 18px 50px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(120deg,#dbeafe,#cffafe);border-radius:25px;padding:30px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center}
+.hero h2{font-size:clamp(27px,4vw,42px);line-height:1.08;color:var(--navy);margin:8px 0 12px}.hero p{max-width:650px;line-height:1.7}
+.thermo-art{font-size:100px;text-align:center;filter:drop-shadow(0 12px 10px #1e40af22)}
+.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:800;color:#1d4ed8;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid #e2e8f0;border-radius:20px;padding:21px;box-shadow:0 8px 24px #1e3a8a0a}
+.card h3{margin:5px 0 10px;color:var(--navy)}.card p{line-height:1.65;color:#475569}
+.icon{font-size:29px}.btn{border:0;background:var(--blue);color:white;border-radius:12px;padding:11px 16px;font-weight:750;cursor:pointer}.btn:hover{filter:brightness(.95)}.btn.secondary{background:#e0f2fe;color:#075985}.btn.orange{background:#f97316}.btn.green{background:#15803d}.btn.danger{background:#dc2626}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+h2.section{color:var(--navy);font-size:28px;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 20px;line-height:1.6}
+label{display:block;font-size:13px;font-weight:750;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:11px;font:inherit;background:white}textarea{min-height:100px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.notice{background:#eff6ff;border-left:4px solid var(--blue);padding:13px 15px;border-radius:9px;line-height:1.6;margin:14px 0}
+.pill{display:inline-block;border-radius:99px;padding:5px 10px;background:#dbeafe;color:#1d4ed8;font-size:12px;font-weight:800}
+.objectives{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.objective{background:white;border:1px solid #dbeafe;border-radius:15px;padding:16px;line-height:1.55}
+.lesson h3{color:#1d4ed8;margin-top:22px}.lesson p,.lesson li{line-height:1.75}.lesson ul{padding-left:22px}
+.simulator{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.thermo{height:280px;width:90px;border:8px solid #cbd5e1;border-radius:50px 50px 35px 35px;margin:20px auto;position:relative;background:linear-gradient(to top,#fee2e2,#fff 70%);overflow:hidden}
+.thermo:after{content:"";position:absolute;bottom:-12px;left:10px;width:54px;height:54px;border-radius:50%;background:#ef4444;border:6px solid #cbd5e1}
+.mercury{position:absolute;bottom:25px;left:29px;width:22px;height:var(--level,90px);background:#ef4444;border-radius:20px 20px 0 0;transition:.3s}
+.scale{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:12px 0}.scale strong{color:var(--navy);font-size:25px}
+.result{background:#f8fafc;border-radius:14px;padding:15px;margin-top:14px;line-height:1.7}
+.question{border:1px solid #e2e8f0;border-radius:16px;padding:17px;margin:13px 0;background:white}.question p{font-weight:750;line-height:1.5}.option{display:block;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;margin:8px 0;cursor:pointer}.option:hover{background:#eff6ff}.option input{width:auto;margin-right:8px}
+.gamehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#172554;color:white;padding:17px 20px;border-radius:17px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden}th,td{padding:12px;text-align:left;border-bottom:1px solid #e2e8f0;font-size:14px}th{background:#dbeafe;color:#1e3a8a}
+.small{font-size:12px;color:var(--muted)}footer{text-align:center;padding:24px;color:#64748b;font-size:12px}
+@media(max-width:760px){.hero,.grid,.formgrid,.simulator,.objectives{grid-template-columns:1fr}.thermo-art{font-size:70px}.grid{gap:10px}header{padding:18px}nav button{font-size:12px;padding:9px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🌡️</div><div><h1>TERMOSMART</h1><p>Petualangan Seru Mengenal Suhu • IPA Kelas VII SMP</p></div></div>
+ <nav id="nav">
+  <button class="active" data-page="beranda">🏠 Beranda</button>
+  <button data-page="tujuan">🎯 Tujuan</button>
+  <button data-page="materi">📘 Materi</button>
+  <button data-page="simulasi">🧪 Simulasi</button>
+  <button data-page="diskusi">💬 Wahana Diskusi</button>
+  <button data-page="evaluasi">🎮 Evaluasi Game</button>
+  <button data-page="guru" id="guruNav" style="display:none">📊 Dashboard Guru</button>
+ </nav>
+</header>
+<main>
+<section id="beranda" class="page active">
+ <div class="hero"><div><span class="eyebrow">Belajar • Mencoba • Menaklukkan Tantangan</span><h2>Kenali Suhu,<br>Jadi Ilmuwan Cilik!</h2><p>Selamat datang di TERMOSMART. Pelajari apa itu suhu, amati cara kerja termometer, berlatih konversi skala, berdiskusi tentang kehidupan sehari-hari, lalu kumpulkan poin melalui permainan evaluasi.</p><div class="actions"><button class="btn" onclick="showPage('materi')">Mulai Belajar →</button><button class="btn secondary" onclick="showPage('simulasi')">Coba Simulasi</button></div></div><div class="thermo-art">🌡️</div></div>
+ <div class="grid">
+  <div class="card"><div class="icon">👩‍🎓</div><h3>Login Murid</h3><p>Masuk menggunakan nama dan kelas untuk menyimpan hasil belajar pada perangkat ini.</p><label>Nama lengkap</label><input id="studentName" placeholder="Contoh: Aulia Putri"><label>Kelas</label><input id="studentClass" placeholder="Contoh: VII A"><div class="actions"><button class="btn" onclick="studentLogin()">Masuk sebagai Murid</button></div><p class="small" id="studentStatus">Belum ada murid yang masuk.</p></div>
+  <div class="card"><div class="icon">🧑‍🏫</div><h3>Login Guru</h3><p>Guru dapat melihat rekap hasil evaluasi murid dan mengunduhnya dalam format CSV.</p><label>Kata sandi guru</label><input id="teacherPassword" type="password" placeholder="Masukkan kata sandi"><div class="actions"><button class="btn orange" onclick="teacherLogin()">Masuk sebagai Guru</button></div><p class="small">Kata sandi awal: <b>guru123</b> (dapat diubah pada kode media).</p><p class="small" id="teacherStatus"></p></div>
+  <div class="card"><div class="icon">🏆</div><h3>Misi Belajar</h3><p>Selesaikan empat tahap: pahami konsep suhu, gunakan simulasi, pecahkan masalah kontekstual, dan raih skor terbaik.</p><span class="pill">Kelas VII • IPA</span></div>
+ </div>
+ <div class="notice"><b>Petunjuk:</b> Murid masuk terlebih dahulu sebelum mengerjakan evaluasi. Nilai tersimpan pada browser/perangkat yang digunakan. Untuk rekap lintas perangkat, media perlu dihubungkan ke server atau basis data daring.</div>
+</section>
+<section id="tujuan" class="page">
+ <h2 class="section">🎯 Tujuan Pembelajaran</h2><p class="lead">Setelah mengikuti pembelajaran, murid diharapkan mampu:</p>
+ <div class="objectives">
+  <div class="objective"><b>01 • Memahami konsep</b><br>Menjelaskan pengertian suhu dan membedakan suhu dengan kalor melalui contoh dalam kehidupan sehari-hari.</div>
+  <div class="objective"><b>02 • Menggunakan alat ukur</b><br>Mengidentifikasi fungsi termometer dan membaca hasil pengukuran suhu dengan tepat.</div>
+  <div class="objective"><b>03 • Mengonversi skala</b><br>Mengubah satuan suhu antara Celsius, Reamur, Fahrenheit, dan Kelvin.</div>
+  <div class="objective"><b>04 • Menerapkan konsep</b><br>Menggunakan konsep suhu dan konversi skala untuk menjelaskan peristiwa sehari-hari.</div>
+ </div>
+</section>
+<section id="materi" class="page">
+ <h2 class="section">📘 Materi: Mengenal Suhu</h2><p class="lead">Baca materi berikut, kemudian lanjutkan ke simulasi untuk mencoba sendiri.</p>
+ <div class="card lesson">
+  <h3>1. Apa itu suhu?</h3><p>Suhu adalah besaran yang menyatakan derajat panas atau dinginnya suatu benda. Suhu dapat diukur menggunakan termometer. Satuan suhu yang sering digunakan antara lain derajat Celsius (°C), Reamur (°R), Fahrenheit (°F), dan Kelvin (K).</p>
+  <div class="notice"><b>Ingat!</b> Suhu dan kalor berbeda. Suhu menunjukkan derajat panas atau dingin benda, sedangkan kalor adalah energi yang berpindah karena adanya perbedaan suhu.</div>
+  <h3>2. Mengenal termometer</h3><p>Termometer adalah alat untuk mengukur suhu. Beberapa jenis termometer digunakan sesuai kebutuhan, misalnya termometer klinis untuk mengukur suhu tubuh, termometer laboratorium untuk kegiatan eksperimen, dan termometer ruangan untuk mengukur suhu udara di suatu ruang.</p>
+  <h3>3. Skala pada termometer</h3><ul><li><b>Celsius (°C):</b> titik beku air 0°C dan titik didih air 100°C pada tekanan normal.</li><li><b>Reamur (°R):</b> titik beku air 0°R dan titik didih air 80°R.</li><li><b>Fahrenheit (°F):</b> titik beku air 32°F dan titik didih air 212°F.</li><li><b>Kelvin (K):</b> titik beku air sekitar 273 K dan titik didih air sekitar 373 K.</li></ul>
+  <h3>4. Rumus konversi suhu</h3>
+  <div class="grid">
+   <div class="card"><b>Celsius ke Reamur</b><p>R = 4/5 × C</p></div><div class="card"><b>Celsius ke Fahrenheit</b><p>F = (9/5 × C) + 32</p></div><div class="card"><b>Celsius ke Kelvin</b><p>K = C + 273</p></div>
+  </div>
+  <p><b>Contoh:</b> Suhu 25°C sama dengan 20°R, 77°F, dan 298 K.</p>
+  <h3>5. Suhu dalam kehidupan sehari-hari</h3><p>Kita menggunakan konsep suhu saat memeriksa suhu tubuh, mengatur pendingin ruangan, menyimpan makanan di lemari es, memasak air, atau memantau suhu lingkungan. Pemilihan termometer dan satuan yang tepat membantu kita memahami informasi suhu.</p>
+ </div>
+</section>
+<section id="simulasi" class="page">
+ <h2 class="section">🧪 Laboratorium Virtual Suhu</h2><p class="lead">Geser pengatur suhu Celsius. Amati perubahan tinggi cairan termometer dan hasil konversi ke skala lainnya.</p>
+ <div class="card simulator">
+  <div><div class="thermo"><div class="mercury" id="mercury"></div></div><div class="small" style="text-align:center">Ilustrasi termometer virtual</div></div>
+  <div><label for="tempSlider">Atur suhu Celsius</label><input type="range" id="tempSlider" min="-20" max="120" value="25" oninput="updateTemp()"><div class="scale"><span>Suhu saat ini</span><strong id="celsius">25°C</strong></div>
+   <div class="result"><div>Reamur: <b id="reamur">20°R</b></div><div>Fahrenheit: <b id="fahrenheit">77°F</b></div><div>Kelvin: <b id="kelvin">298 K</b></div></div>
+   <p class="small">Catatan: Simulasi menggunakan pendekatan K = °C + 273 untuk pembelajaran kelas VII.</p>
+   <div class="actions"><button class="btn secondary" onclick="setTemp(0)">Titik beku air (0°C)</button><button class="btn secondary" onclick="setTemp(100)">Titik didih air (100°C)</button><button class="btn" onclick="setTemp(25)">Atur 25°C</button></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:17px"><h3>🔢 Kalkulator Konversi Suhu</h3><div class="formgrid"><div><label>Masukkan nilai Celsius (°C)</label><input id="convertInput" type="number" value="25"></div><div><label>Hasil konversi</label><div class="result" id="convertResult">20°R • 77°F • 298 K</div></div></div><button class="btn" onclick="convertTemp()">Hitung Konversi</button></div>
+</section>
+<section id="diskusi" class="page">
+ <h2 class="section">💬 Wahana Diskusi</h2><p class="lead">Diskusikan bersama kelompokmu. Gunakan konsep konversi suhu untuk menjelaskan situasi berikut.</p>
+ <div class="card"><span class="pill">1 soal • Analisis kontekstual</span><h3>Kasus: Perjalanan ke Negara Bersuhu Dingin ❄️</h3><p>Rani membaca informasi cuaca sebuah kota di luar negeri. Suhu udara di kota tersebut adalah <b>14°F</b>. Temannya mengatakan bahwa suhu itu sama dengan sekitar 10°C, sehingga Rani tidak perlu memakai jaket tebal.</p><p><b>Pertanyaan diskusi:</b> Apakah pendapat teman Rani benar? Konversikan 14°F ke Celsius, jelaskan apakah suhu tersebut tergolong dingin, dan berikan saran pakaian yang sesuai. Tunjukkan alasan berdasarkan perhitunganmu.</p>
+ <label>Hasil diskusi kelompok</label><textarea id="discussionAnswer" placeholder="Tuliskan hasil diskusi dan langkah perhitungan kelompokmu..."></textarea><div class="actions"><button class="btn" onclick="saveDiscussion()">Simpan Jawaban</button></div><p class="small" id="discussionStatus"></p>
+ <div class="notice"><b>Panduan:</b> Gunakan rumus C = 5/9 × (F − 32). Pastikan kelompokmu menyertakan langkah perhitungan dan alasan.</div></div>
+</section>
+<section id="evaluasi" class="page">
+ <h2 class="section">🎮 Game Evaluasi: Misi Penjelajah Suhu</h2><p class="lead">Jawab 10 tantangan pilihan ganda. Setiap jawaban benar bernilai 10 poin. Kerjakan setelah mempelajari materi dan mencoba simulasi.</p>
+ <div class="gamehead"><div><b>🚀 Misi Penjelajah Suhu</b><div class="small" style="color:#dbeafe">Selesaikan semua tantangan untuk memperoleh skor.</div></div><div>⭐ Skor: <b id="liveScore">0</b>/100</div></div>
+ <div id="quizArea"></div>
+ <div class="actions"><button class="btn green" id="submitQuiz" onclick="submitQuiz()">Selesaikan Misi & Lihat Nilai</button><button class="btn secondary" onclick="resetQuiz()">Ulangi Jawaban</button></div>
+ <div id="quizResult"></div>
+</section>
+<section id="guru" class="page">
+ <h2 class="section">📊 Dashboard Guru</h2><p class="lead">Rekap nilai evaluasi murid yang tersimpan pada browser/perangkat ini.</p>
+ <div class="grid"><div class="card"><div class="small">Jumlah pengerjaan</div><h2 id="totalAttempts">0</h2></div><div class="card"><div class="small">Rata-rata nilai</div><h2 id="averageScore">0</h2></div><div class="card"><div class="small">Nilai tertinggi</div><h2 id="topScore">0</h2></div></div>
+ <div class="card" style="margin-top:18px"><div class="actions" style="justify-content:space-between"><h3>Rekap Hasil Evaluasi</h3><div class="actions"><button class="btn green" onclick="downloadCSV()">⬇ Unduh Rekap CSV</button><button class="btn danger" onclick="clearResults()">Hapus Semua Data</button></div></div>
+ <div style="overflow-x:auto"><table><thead><tr><th>No.</th><th>Nama Murid</th><th>Kelas</th><th>Skor</th><th>Predikat</th><th>Tanggal</th></tr></thead><tbody id="resultRows"><tr><td colspan="6">Belum ada hasil evaluasi.</td></tr></tbody></table></div>
+ <p class="small">Data tersimpan secara lokal di browser ini. Unduh CSV untuk membuka rekap menggunakan Microsoft Excel. Data tidak otomatis terkirim ke perangkat guru lain.</p></div>
+</section>
+</main>
+<footer>TERMOSMART • Media Pembelajaran IPA Kelas VII • Belajar sains dari kehidupan sehari-hari</footer>
+<script>
+const TEACHER_PASSWORD = "guru123";
+const QUESTIONS = [
+ {q:"Besaran yang menyatakan derajat panas atau dinginnya suatu benda disebut ...",o:["Kalor","Suhu","Energi","Massa"],a:1,e:"Suhu menyatakan derajat panas atau dingin suatu benda."},
+ {q:"Alat yang digunakan untuk mengukur suhu adalah ...",o:["Barometer","Neraca","Termometer","Stopwatch"],a:2,e:"Termometer digunakan untuk mengukur suhu."},
+ {q:"Suhu 0°C setara dengan ... pada skala Reamur.",o:["0°R","20°R","32°R","80°R"],a:0,e:"R = 4/5 × 0 = 0°R."},
+ {q:"Suhu 25°C sama dengan ... °R.",o:["15°R","20°R","25°R","32°R"],a:1,e:"R = 4/5 × 25 = 20°R."},
+ {q:"Suhu 25°C sama dengan ... °F.",o:["57°F","67°F","77°F","87°F"],a:2,e:"F = (9/5 × 25) + 32 = 77°F."},
+ {q:"Jika suhu ruangan 30°C, maka dalam Kelvin (K) sekitar ...",o:["243 K","273 K","303 K","373 K"],a:2,e:"K = 30 + 273 = 303 K."},
+ {q:"Termometer yang sesuai untuk mengukur suhu tubuh manusia adalah ...",o:["Termometer klinis","Termometer ruangan","Termometer laboratorium","Termometer oven"],a:0,e:"Termometer klinis dirancang untuk mengukur suhu tubuh."},
+ {q:"Pernyataan yang tepat tentang suhu dan kalor adalah ...",o:["Suhu dan kalor selalu sama","Suhu adalah energi yang berpindah","Kalor berpindah karena perbedaan suhu","Kalor hanya dimiliki benda dingin"],a:2,e:"Kalor merupakan energi yang berpindah karena perbedaan suhu."},
+ {q:"Air bersuhu 100°C pada tekanan normal sedang berada pada titik ...",o:["Beku","Didih","Kamar","Lebur logam"],a:1,e:"Titik didih air pada tekanan normal adalah 100°C."},
+ {q:"Suhu 68°F setara dengan ... °C.",o:["10°C","15°C","20°C","25°C"],a:2,e:"C = 5/9 × (68 − 32) = 20°C."}
+];
+let currentStudent=null, answers=Array(QUESTIONS.length).fill(null), quizDone=false;
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='guru')renderResults();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function studentLogin(){const name=document.getElementById('studentName').value.trim(),cls=document.getElementById('studentClass').value.trim();if(!name||!cls){alert('Isi nama lengkap dan kelas terlebih dahulu.');return;}currentStudent={name,cls};document.getElementById('studentStatus').textContent='Masuk sebagai '+name+' • '+cls;alert('Selamat belajar, '+name+'!');}
+function teacherLogin(){if(document.getElementById('teacherPassword').value!==TEACHER_PASSWORD){document.getElementById('teacherStatus').textContent='Kata sandi belum tepat.';return;}sessionStorage.setItem('termoTeacher','yes');document.getElementById('guruNav').style.display='inline-block';document.getElementById('teacherStatus').textContent='Login guru berhasil.';showPage('guru');}
+function updateTemp(){let c=Number(document.getElementById('tempSlider').value);document.getElementById('celsius').textContent=c+'°C';document.getElementById('reamur').textContent=(c*4/5).toFixed(1)+'°R';document.getElementById('fahrenheit').textContent=(c*9/5+32).toFixed(1)+'°F';document.getElementById('kelvin').textContent=(c+273).toFixed(1)+' K';document.getElementById('mercury').style.setProperty('--level',(35+(c+20)/140*190)+'px');}
+function setTemp(v){document.getElementById('tempSlider').value=v;updateTemp()}
+function convertTemp(){let c=Number(document.getElementById('convertInput').value);if(!Number.isFinite(c)){alert('Masukkan angka suhu.');return;}document.getElementById('convertResult').textContent=(c*4/5).toFixed(2)+'°R • '+(c*9/5+32).toFixed(2)+'°F • '+(c+273).toFixed(2)+' K';}
+function saveDiscussion(){if(!currentStudent){alert('Silakan login sebagai murid terlebih dahulu.');return;}let a=document.getElementById('discussionAnswer').value.trim();if(a.length<10){alert('Tuliskan hasil diskusi dengan lebih lengkap.');return;}localStorage.setItem('termo_discussion_'+currentStudent.name+'_'+currentStudent.cls,a);document.getElementById('discussionStatus').textContent='Jawaban diskusi tersimpan pada perangkat ini.';}
+function renderQuiz(){let area=document.getElementById('quizArea');area.innerHTML='';QUESTIONS.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML='<span class="pill">Tantangan '+(i+1)+'</span><p>'+q.q+'</p>'+q.o.map((o,j)=>'<label class="option"><input type="radio" name="q'+i+'" value="'+j+'" '+(answers[i]===j?'checked':'')+' '+(quizDone?'disabled':'')+'> '+String.fromCharCode(65+j)+'. '+o+'</label>').join('');area.appendChild(d);d.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{answers[i]=Number(inp.value);updateLiveScore();}));});}
+function updateLiveScore(){let score=answers.reduce((s,a,i)=>s+(a===QUESTIONS[i].a?10:0),0);document.getElementById('liveScore').textContent=score;}
+function submitQuiz(){if(!currentStudent){alert('Login sebagai murid terlebih dahulu melalui menu Beranda.');showPage('beranda');return;}if(answers.some(a=>a===null)){alert('Jawab seluruh 10 tantangan terlebih dahulu.');return;}if(quizDone){alert('Misi ini sudah diselesaikan. Tekan Ulangi Jawaban untuk mencoba kembali.');return;}let score=answers.reduce((s,a,i)=>s+(a===QUESTIONS[i].a?10:0),0);let correct=score/10;let grade=score>=90?'Sangat Baik':score>=80?'Baik':score>=70?'Cukup': 'Perlu Bimbingan';let data=JSON.parse(localStorage.getItem('termo_results')||'[]');data.push({name:currentStudent.name,cls:currentStudent.cls,score,grade,date:new Date().toLocaleString('id-ID')});localStorage.setItem('termo_results',JSON.stringify(data));quizDone=true;renderQuiz();document.getElementById('quizResult').innerHTML='<div class="card" style="margin-top:16px"><h3>🎉 Misi Selesai!</h3><h2 style="font-size:42px;color:#2563eb">'+score+'/100</h2><p>Jawaban benar: '+correct+' dari 10 soal<br>Predikat: <b>'+grade+'</b></p><p>'+ (score>=80?'Hebat! Kamu sudah memahami banyak konsep suhu.': 'Terus berlatih membaca materi dan mencoba simulasi, ya!')+'</p><button class="btn secondary" onclick="showPage(&quot;guru&quot;)">Lihat Dashboard Guru (khusus guru)</button></div>';updateLiveScore();}
+function resetQuiz(){answers=Array(QUESTIONS.length).fill(null);quizDone=false;document.getElementById('quizResult').innerHTML='';document.getElementById('submitQuiz').disabled=false;renderQuiz();updateLiveScore();}
+function renderResults(){let data=JSON.parse(localStorage.getItem('termo_results')||'[]');document.getElementById('totalAttempts').textContent=data.length;document.getElementById('averageScore').textContent=data.length?Math.round(data.reduce((s,x)=>s+x.score,0)/data.length):0;document.getElementById('topScore').textContent=data.length?Math.max(...data.map(x=>x.score)):0;let rows=document.getElementById('resultRows');rows.innerHTML=data.length?data.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHTML(x.name)+'</td><td>'+escapeHTML(x.cls)+'</td><td><b>'+x.score+'</b></td><td>'+x.grade+'</td><td>'+x.date+'</td></tr>').join(''):'<tr><td colspan="6">Belum ada hasil evaluasi.</td></tr>';}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function downloadCSV(){let data=JSON.parse(localStorage.getItem('termo_results')||'[]');if(!data.length){alert('Belum ada data nilai untuk diunduh.');return;}let lines=[['Nama Murid','Kelas','Nilai','Predikat','Tanggal'],...data.map(x=>[x.name,x.cls,x.score,x.grade,x.date])];let csv='\ufeff'+lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='Rekap_Nilai_TERMOSMART.csv';a.click();URL.revokeObjectURL(a.href);}
+function clearResults(){if(!confirm('Yakin ingin menghapus seluruh rekap nilai pada browser ini?'))return;localStorage.removeItem('termo_results');renderResults();}
+if(sessionStorage.getItem('termoTeacher')==='yes'){document.getElementById('guruNav').style.display='inline-block';}
+updateTemp();renderQuiz();
+</script>
+</body>
+</html>
